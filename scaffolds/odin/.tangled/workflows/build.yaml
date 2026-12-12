@@ -1,0 +1,24 @@
+name: Build Odin project
+
+when:
+  - event: [ "push" ]
+    branch: [ "main" ]
+  - event: [ "pull_request" ]
+    branch: [ "main" ]
+
+engine: "nixery"
+
+environment:
+  GOOS: "linux"
+  GOARCH: "amd64"
+
+dependencies:
+  nixpkgs/nixpkgs-unstable:
+    - odin
+    - just
+
+steps:
+  - name: "Build"
+    command: "odin build main.odin -out:example -o:speed" # TODO: Change
+  - name: "Nix Build"
+    command: "nix build .#example" # TODO: Change

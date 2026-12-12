@@ -100,6 +100,7 @@ func main() {
 					huh.NewOption("Swift", "swift"),
 					huh.NewOption("Rust", "rust"),
 					huh.NewOption("D", "d"),
+					huh.NewOption("Odin", "odin"),
 				).
 				Value(&selection),
 			huh.NewConfirm().
